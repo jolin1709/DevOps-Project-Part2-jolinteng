@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Chicken Rice",
+        "cuisine": "Singaporean",
+        "cookingTime": 60,
+        "ingredients": ["chicken", "rice", "ginger", "garlic"],
+        "steps": ["Poach the chicken", "Cook the rice in the stock", "Serve with chilli sauce"]
+    },
+    {
+        "id": 2,
+        "name": "Spaghetti Aglio e Olio",
+        "cuisine": "Italian",
+        "cookingTime": 20,
+        "ingredients": ["spaghetti", "garlic", "olive oil", "chilli flakes"],
+        "steps": ["Boil the spaghetti", "Fry the garlic in oil", "Toss everything together"]
+    },
+    {
+        "id": 3,
+        "name": "Chicken Adobo",
+        "cuisine": "Filipino",
+        "cookingTime": 45,
+        "ingredients": ["chicken", "soy sauce", "vinegar", "garlic", "bay leaves"],
+        "steps": ["Marinate the chicken", "Simmer with the sauce", "Reduce until glossy"]
+    }
+]
