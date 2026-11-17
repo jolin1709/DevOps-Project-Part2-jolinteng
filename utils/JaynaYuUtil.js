@@ -4,7 +4,7 @@ const RECIPES_FILE = path.join('utils', 'recipes.json');
 async function editRecipe(req, res) {
     try {
         const { id } = req.params;
-        const { name, cuisine, cookingTime, steps } = req.body;
+        const { name, cuisine, cookingTime, ingredients, steps } = req.body;
         let recipes = [];
         try {
             const data = await fs.readFile(RECIPES_FILE, 'utf8');
@@ -41,6 +41,7 @@ async function editRecipe(req, res) {
             name: name || recipes[recipeIndex].name,
             cuisine: cuisine || recipes[recipeIndex].cuisine,
             cookingTime: Number(cookingTime) || recipes[recipeIndex].cookingTime,
+            ingredients: ingredients || recipes[recipeIndex].ingredients,
             steps: steps || recipes[recipeIndex].steps
         };
         await fs.writeFile(RECIPES_FILE, JSON.stringify(recipes, null, 2),
