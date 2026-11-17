@@ -18,6 +18,8 @@ app.get('/', (req, res) => {
 // ===== Read routes =====
 
 // ===== Update routes =====
+const { editRecipe } = require('./utils/JaynaYuUtil');
+app.put('/edit-recipe/:id', editRecipe);
 
 server = app.listen(PORT, function () {
     const address = server.address();
