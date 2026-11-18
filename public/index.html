@@ -1,31 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Recipe Manager</title>
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
-    <body>
-        <header>
-            <h1>Recipe Manager</h1>
-            <p>Add, view and update your favourite recipes in one place.</p>
-        </header>
 
-        <main>
-            <!-- Create Recipe -->
-            <section id="create-recipe-section">
-            </section>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
 
-            <!-- Read Recipes -->
-            <section id="read-recipes-section">
-            </section>
+<body>
+    <header>
+        <h1>Recipe Manager</h1>
+        <p>Add, view and update your favourite recipes in one place.</p>
+    </header>
 
-            <!-- Update Recipe -->
-            <section id="update-recipe-section">
-            </section>
-        </main>
+    <main>
+        <!-- Create Recipe -->
+        <section id="create-recipe-section">
+        </section>
 
-        <!-- Each member adds their own script tag here  -->
-    </body>
+        <!-- Read Recipes -->
+        <section id="read-recipes-section">
+            <h2>View All Recipes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Recipe Name</th>
+                        <th>Cuisine</th>
+                        <th>Cooking Time</th>
+                        <th>Ingredients</th>
+                        <th>Steps</th>
+                    </tr>
+                </thead>
+                <tbody id="tableContent"></tbody>
+            </table>
+        </section>
+
+        <!-- Update Recipe -->
+        <section id="update-recipe-section">
+        </section>
+    </main>
+
+    <!-- Each member adds their own script tag here  -->
+    <script src="js/view-recipes.js"></script>
+    <script>
+        viewRecipes();
+    </script>
+</body>
+
 </html>
