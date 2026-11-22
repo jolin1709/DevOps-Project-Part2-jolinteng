@@ -17,6 +17,10 @@ app.get('/', (req, res) => {
 
 // ===== Read routes =====
 
+const { viewRecipes } = require('./utils/ViewRecipeUtil');
+app.get('/view-recipes', viewRecipes);
+
+
 // ===== Update routes =====
 const { editRecipe } = require('./utils/JaynaYuUtil');
 app.put('/edit-recipe/:id', editRecipe);

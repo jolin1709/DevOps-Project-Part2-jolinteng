@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -15,15 +16,31 @@
         </header>
 
         <main>
-            <!-- Create Recipe -->
             <section id="create-recipe-section">
             </section>
 
-            <!-- Read Recipes -->
             <section id="read-recipes-section">
+                <h2>View All Recipes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Recipe Name</th>
+                            <th>Cuisine</th>
+                            <th>Cooking Time</th>
+                            <th>Ingredients</th>
+                            <th>Steps</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableContent"></tbody>
+                </table>
             </section>
 
-            <!-- Update Recipe -->
+
+            <section id="update-recipe-section">
+            </section>
+
+
             <div class="modal fade" id="editRecipeModal" tabindex="-1" role="dialog" aria-labelledby="editRecipeModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -69,5 +86,9 @@
         </main>
 
         <!-- Each member adds their own script tag here  -->
+        <script src="js/view-recipes.js"></script>
+        <script>
+            viewRecipes();
+        </script>
     </body>
 </html>
