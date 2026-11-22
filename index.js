@@ -20,7 +20,7 @@ app.post('/add-recipe', addRecipe);
 
 // ===== Read routes =====
 
-const { viewRecipes } = require('./utils/ViewRecipeUtil');
+const { viewRecipes } = require('./utils/JolinUtil');
 app.get('/view-recipes', viewRecipes);
 
 
