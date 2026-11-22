@@ -17,6 +17,33 @@
 
         <main>
             <section id="create-recipe-section">
+                <h2>Create Recipe</h2>
+                <form id="createRecipeForm" novalidate>
+                    <label for="recipeName">Recipe name</label>
+                    <input type="text" id="recipeName" placeholder="e.g. Chicken Adobo">
+
+                    <label for="recipeDescription">Description (optional)</label>
+                    <textarea id="recipeDescription" placeholder="A short description"></textarea>
+
+                    <label for="recipeCategory">Category</label>
+                    <input type="text" id="recipeCategory" placeholder="e.g. Main course">
+
+                    <label for="recipeCookingTime">Cooking time (minutes)</label>
+                    <input type="number" id="recipeCookingTime" min="1">
+
+                    <label for="recipeServings">Servings</label>
+                    <input type="number" id="recipeServings" min="1">
+
+                    <h3>Ingredients</h3>
+                    <div id="ingredientList"></div>
+                    <button type="button" id="addIngredientBtn">Add ingredient</button>
+
+                    <label for="recipeSteps">Steps</label>
+                    <textarea id="recipeSteps"></textarea>
+
+                    <button type="submit">Create Recipe</button>
+                </form>
+                <p id="createRecipeMessage"></p>
             </section>
 
             <section id="read-recipes-section">
@@ -87,8 +114,10 @@
 
         <!-- Each member adds their own script tag here  -->
         <script src="js/view-recipes.js"></script>
+        <script src="js/marizztellah.js"></script>
         <script>
             viewRecipes();
         </script>
     </body>
 </html>
+
