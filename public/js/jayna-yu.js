@@ -11,8 +11,7 @@ function editRecipe(data) {
         "onclick",
         'updateRecipe("' + selectedRecipe.id + '")'
     );
-    // Show the edit modal using Bootstrap's modal method
-    $('#editRecipeModal').modal('show');
+    document.getElementById('editRecipeModal').classList.add('show');
 }
 
 function updateRecipe(id) {
@@ -44,7 +43,7 @@ function updateRecipe(id) {
         // If the backend confirms success, show an alert and reload the page
         if (response.message == "Recipe updated successfully!") {
             alert('Edited Recipe: ' + jsonData.name + '!');
-            $('#editRecipeModal').modal('hide'); // Close modal
+            document.getElementById('editRecipeModal').classList.remove('show');
             viewRecipes(); // Reload table content
         } else {
             // Show error if update failed
@@ -54,3 +53,15 @@ function updateRecipe(id) {
     // Send the JSON data to the server
     request.send(JSON.stringify(jsonData));
 }
+
+var editModal = document.getElementById('editRecipeModal');
+
+editModal.querySelectorAll('[data-dismiss="modal"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        editModal.classList.remove('show');
+    });
+});
+
+editModal.addEventListener('click', function (e) {
+    if (e.target === editModal) editModal.classList.remove('show');
+});

@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Chicken Rice",
     "cuisine": "Singaporean",
-    "cookingTime": 60,
+    "cookingTime": 65,
     "ingredients": [
       "chicken",
       "rice",

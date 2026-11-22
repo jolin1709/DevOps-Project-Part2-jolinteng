@@ -1,3 +1,5 @@
+var allRecipes = [];
+
 function viewRecipes() {
     var response = '';
     var request = new XMLHttpRequest();
@@ -6,18 +8,19 @@ function viewRecipes() {
     request.setRequestHeader('Content-Type', 'application/json');
 
     request.onload = function () {
-        response = JSON.parse(request.responseText);
+        allRecipes = JSON.parse(request.responseText);
 
         var html = ''
-        for (var i = 0; i < response.length; i++) {
+        for (var i = 0; i < allRecipes.length; i++) {
             html += '<tr>' +
                 '<td>' + (i + 1) + '</td>' +
-                '<td>' + response[i].name + '</td>' +
-                '<td>' + response[i].cuisine + '</td>' +
-                '<td>' + response[i].cookingTime + ' minutes</td>' +
-                '<td>' + response[i].ingredients.join(', ') + '</td>' +
-                '<td>' + response[i].steps.join(', ') + 
+                '<td>' + allRecipes[i].name + '</td>' +
+                '<td>' + allRecipes[i].cuisine + '</td>' +
+                '<td>' + allRecipes[i].cookingTime + ' minutes</td>' +
+                '<td>' + allRecipes[i].ingredients.join(', ') + '</td>' +
+                '<td>' + allRecipes[i].steps.join(', ') + 
                 '</td>' +
+                '<td><button type="button" onclick="editRecipe(JSON.stringify(allRecipes[' + i + ']))">Edit</button></td>' +
                 '</tr>'
         }
 
