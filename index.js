@@ -2,6 +2,8 @@ var express = require('express');
 var bodyParser = require("body-parser");
 var app = express();
 
+const { addRecipe } = require('./utils/MarizztellahUtil.js');
+
 const PORT = process.env.PORT || 5050
 var startPage = "index.html";
 
@@ -14,6 +16,7 @@ app.get('/', (req, res) => {
 })
 
 // ===== Create routes =====
+app.post('/add-recipe', addRecipe);
 
 // ===== Read routes =====
 
