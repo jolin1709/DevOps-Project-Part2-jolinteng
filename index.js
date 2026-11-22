@@ -31,7 +31,7 @@ app.put('/edit-recipe/:id', editRecipe);
 server = app.listen(PORT, function () {
     const address = server.address();
     const baseUrl = `http://${address.address == "::" ? 'localhost' : address.address}:${address.port}`;
-    console.log(`Recipe Manager running at: ${baseUrl}`);
+    console.log(`RecipeBook running at: ${baseUrl}`);
 });
 
 module.exports = {app, server}

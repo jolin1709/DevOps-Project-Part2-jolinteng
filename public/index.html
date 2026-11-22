@@ -1,54 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Recipe Manager</title>
+        <title>RecipeBook</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/styles.css">
 
-        <script src="js/jayna-yu.js"></script>
     </head>
     <body>
-        <header>
-            <h1>Recipe Manager</h1>
-            <p>Add, view and update your favourite recipes in one place.</p>
+        <nav class="site-nav">
+            <a href="#" class="brand"><span class="brand-mark">🍲</span> RecipeBook</a>
+            <ul>
+                <li><a href="#read-recipes-section">Recipes</a></li>
+                <li><a href="#create-recipe-section" class="nav-cta">Add a Recipe</a></li>
+            </ul>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-inner">
+                <p class="eyebrow">Home cooking, made simple</p>
+                <h1>Every favourite recipe,<br>all in one kitchen.</h1>
+                <p class="hero-sub">Add, browse and update the dishes you love to cook.</p>
+                <div class="hero-actions">
+                    <a href="#read-recipes-section" class="btn btn-primary">Browse recipes</a>
+                    <a href="#create-recipe-section" class="btn btn-ghost">Share your own</a>
+                </div>
+            </div>
         </header>
 
         <main>
-            <section id="create-recipe-section">
-                <h2>Create Recipe</h2>
-                <form id="createRecipeForm" novalidate>
-                    <label for="recipeName">Recipe name</label>
-                    <input type="text" id="recipeName" placeholder="e.g. Chicken Adobo">
-
-                    <label for="recipeDescription">Description (optional)</label>
-                    <textarea id="recipeDescription" placeholder="A short description"></textarea>
-
-                    <label for="recipeCategory">Category</label>
-                    <input type="text" id="recipeCategory" placeholder="e.g. Main course">
-
-                    <label for="recipeCookingTime">Cooking time (minutes)</label>
-                    <input type="number" id="recipeCookingTime" min="1">
-
-                    <label for="recipeServings">Servings</label>
-                    <input type="number" id="recipeServings" min="1">
-
-                    <h3>Ingredients</h3>
-                    <div id="ingredientList"></div>
-                    <button type="button" id="addIngredientBtn">Add ingredient</button>
-
-                    <label for="recipeSteps">Steps</label>
-                    <textarea id="recipeSteps"></textarea>
-
-                    <button type="submit">Create Recipe</button>
-                </form>
-                <p id="createRecipeMessage"></p>
-            </section>
-
             <section id="read-recipes-section">
-                <h2>View All Recipes</h2>
-                <table>
+                <div class="section-heading">
+                    <p class="eyebrow">From our kitchen</p>
+                    <h2>All Recipes</h2>
+                </div>
+                <table class="recipe-grid">
                     <thead>
                         <tr>
                             <th>No.</th>
@@ -57,10 +46,60 @@
                             <th>Cooking Time</th>
                             <th>Ingredients</th>
                             <th>Steps</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="tableContent"></tbody>
                 </table>
+            </section>
+
+            <section id="create-recipe-section" class="card-section">
+                <div class="section-heading">
+                    <p class="eyebrow">Got a dish worth sharing?</p>
+                    <h2>Create a Recipe</h2>
+                </div>
+                <form id="createRecipeForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field field-full">
+                            <label for="recipeName">Recipe name</label>
+                            <input type="text" id="recipeName" placeholder="e.g. Chicken Adobo">
+                        </div>
+
+                        <div class="field field-full">
+                            <label for="recipeDescription">Description <span class="optional">(optional)</span></label>
+                            <textarea id="recipeDescription" placeholder="A short description"></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="recipeCategory">Category</label>
+                            <input type="text" id="recipeCategory" placeholder="e.g. Main course">
+                        </div>
+
+                        <div class="field">
+                            <label for="recipeCookingTime">Cooking time (minutes)</label>
+                            <input type="number" id="recipeCookingTime" min="1" placeholder="30">
+                        </div>
+
+                        <div class="field">
+                            <label for="recipeServings">Servings</label>
+                            <input type="number" id="recipeServings" min="1" placeholder="4">
+                        </div>
+                    </div>
+
+                    <fieldset class="ingredients-block">
+                        <legend>Ingredients</legend>
+                        <div id="ingredientList"></div>
+                        <button type="button" id="addIngredientBtn" class="btn btn-ghost btn-small">+ Add ingredient</button>
+                    </fieldset>
+
+                    <div class="field field-full">
+                        <label for="recipeSteps">Steps <span class="optional">(one per line)</span></label>
+                        <textarea id="recipeSteps" rows="5" placeholder="Boil the water&#10;Add the pasta&#10;..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Recipe</button>
+                </form>
+                <p id="createRecipeMessage"></p>
             </section>
 
 
@@ -73,8 +112,7 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="editRecipeModalLabel">Edit
-                                Recipe</h5>
+                            <h5 class="modal-title" id="editRecipeModalLabel">Edit Recipe</h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
@@ -112,12 +150,16 @@
             </div>
         </main>
 
+        <footer class="site-footer">
+            <p><span class="brand-mark">🍲</span> RecipeBook &middot; Cooked up by Group 3</p>
+        </footer>
+
         <!-- Each member adds their own script tag here  -->
         <script src="js/view-recipes.js"></script>
         <script src="js/marizztellah.js"></script>
+        <script src="js/jayna-yu.js"></script>
         <script>
             viewRecipes();
         </script>
     </body>
 </html>
-
