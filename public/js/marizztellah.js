@@ -6,10 +6,10 @@ function addIngredientRow() {
     row.innerHTML = `
         <input type="text" class="ing-name" placeholder="Ingredient name">
         <input type="number" class="ing-qty" placeholder="Qty" step="any" min="0">
-        <select class="ing-unit">
+        <select class="ing-unit" style="flex: 0 0 6rem; width: auto;">
             ${UNITS.map(u => `<option value="${u}">${u}</option>`).join('')}
         </select>
-        <button type="button" class="remove-ing">Remove</button>`;
+        <button type="button" class="remove-ing" aria-label="Remove ingredient" title="Remove ingredient">&times;</button>`;
     row.querySelector('.remove-ing').addEventListener('click', () => row.remove());
     document.getElementById('ingredientList').appendChild(row);
 }
